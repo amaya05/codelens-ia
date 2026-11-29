@@ -1,0 +1,815 @@
+{
+  "herramienta": "CodeLens-IA 1.0",
+  "fecha": "2026-11-21T15:25:58",
+  "resultados": [
+    {
+      "archivo": "ejemplos/Biblioteca.java",
+      "lenguaje": "java",
+      "lineas_totales": 72,
+      "lineas_codigo": 63,
+      "puntaje_ia": 20.3,
+      "veredicto_ia": "PROBABLEMENTE ESCRITO POR UNA PERSONA",
+      "confianza_ia": "media",
+      "indicadores": [
+        {
+          "nombre": "Densidad de comentarios",
+          "valor": 0.0,
+          "peso": 1.0,
+          "evidencia": "3 líneas de comentario por cada 100 de código (la IA suele comentar casi cada bloque; el código humano típico tiene 5-10%).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Comentarios narrativos tipo tutorial",
+          "valor": 0.0,
+          "peso": 1.5,
+          "evidencia": "0 de 2 comentarios describen paso a paso lo que hace la línea siguiente.",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Documentación sistemática y estructurada",
+          "valor": 0.0,
+          "peso": 1.3,
+          "evidencia": "0/5 funciones/clases documentadas; 0 con formato estructurado (Args/Returns/@param).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Formato perfectamente uniforme",
+          "valor": 0.8181818181818181,
+          "peso": 1.0,
+          "evidencia": "Consistencia de espaciado/indentación = 82% (0 líneas con espacios sobrantes al final).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Ausencia de rastros humanos",
+          "valor": 0.5,
+          "peso": 1.3,
+          "evidencia": "Rastros humanos encontrados → código comentado: 1, prints de depuración: 1",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Validaciones defensivas de plantilla",
+          "valor": 0.0,
+          "peso": 0.9,
+          "evidencia": "0 validaciones/manejos de error estereotipados (raise ValueError, throw new IllegalArgumentException, logger.error...).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Bloque de demostración / ejemplo de uso",
+          "valor": 0.4,
+          "peso": 0.8,
+          "evidencia": "Incluye un punto de entrada (main / if __name__ == '__main__').",
+          "solo_si_presente": true
+        },
+        {
+          "nombre": "Nombres largos y descriptivos",
+          "valor": 0.0,
+          "peso": 1.0,
+          "evidencia": "Longitud media de identificadores: 3.0 caracteres; 45% de nombres muy cortos (a, x1, tmp...).",
+          "solo_si_presente": false
+        }
+      ],
+      "hallazgos": [
+        {
+          "tipo": "error",
+          "severidad": "alta",
+          "linea": 11,
+          "regla": "comparacion-strings",
+          "mensaje": "Strings comparados con '=='/'!=': se comparan referencias/punteros, no el contenido.",
+          "sugerencia": "Usar .equals() en Java o strcmp() en C/C++ (o std::string ==)."
+        },
+        {
+          "tipo": "error",
+          "severidad": "alta",
+          "linea": 20,
+          "regla": "comparacion-strings",
+          "mensaje": "'libros.get(i) == t' compara referencias de String, no su contenido.",
+          "sugerencia": "Usar a.equals(b) (o Objects.equals(a, b))."
+        },
+        {
+          "tipo": "error",
+          "severidad": "alta",
+          "linea": 39,
+          "regla": "asignacion-en-condicion",
+          "mensaje": "Asignación '=' dentro de la condición del 'if' (¿quiso decir '=='?).",
+          "sugerencia": "Usar '==' (o '===' en JS) para comparar."
+        },
+        {
+          "tipo": "error",
+          "severidad": "alta",
+          "linea": 69,
+          "regla": "division-por-cero",
+          "mensaje": "División/módulo entre la constante 0.",
+          "sugerencia": "Corregir el divisor o validarlo antes."
+        },
+        {
+          "tipo": "error",
+          "severidad": "media",
+          "linea": 22,
+          "regla": "codigo-inalcanzable",
+          "mensaje": "Código inalcanzable después de 'return' (línea 21).",
+          "sugerencia": "Eliminar el código muerto o revisar la lógica."
+        },
+        {
+          "tipo": "error",
+          "severidad": "media",
+          "linea": 33,
+          "regla": "switch-sin-break",
+          "mensaje": "Posible 'case' sin break: la ejecución continúa en el siguiente caso (fall-through).",
+          "sugerencia": "Agregar 'break' (o comentar explícitamente '// fall through' si es intencional)."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "alta",
+          "linea": 8,
+          "regla": "secreto-hardcodeado",
+          "mensaje": "Credencial/secreto escrito directamente en el código ('clave').",
+          "sugerencia": "Leer secretos desde variables de entorno o un gestor de secretos; nunca versionarlos."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "alta",
+          "linea": 60,
+          "regla": "excepcion-silenciada",
+          "mensaje": "Bloque catch vacío: el error se ignora silenciosamente.",
+          "sugerencia": "Registrar el error (logger) o manejarlo; nunca dejarlo vacío."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "media",
+          "linea": 45,
+          "regla": "demasiados-parametros",
+          "mensaje": "'prestar' recibe 7 parámetros (máx. 5).",
+          "sugerencia": "Agrupar parámetros en un objeto."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "media",
+          "linea": 45,
+          "regla": "anidamiento-profundo",
+          "mensaje": "'prestar' tiene 6 niveles de anidamiento (máx. 4).",
+          "sugerencia": "Usar retornos tempranos o extraer funciones."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 7,
+          "regla": "nombre-poco-descriptivo",
+          "mensaje": "Nombre de variable de una letra: 'c'.",
+          "sugerencia": "Usar nombres que expresen la intención."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 10,
+          "regla": "nombre-funcion",
+          "mensaje": "El método 'Agregar' debería usar camelCase.",
+          "sugerencia": "Renombrar en camelCase."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 10,
+          "regla": "nombre-poco-descriptivo",
+          "mensaje": "Nombre de variable de una letra: 'l'.",
+          "sugerencia": "Usar nombres que expresen la intención."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 18,
+          "regla": "nombre-poco-descriptivo",
+          "mensaje": "Nombre de variable de una letra: 't'.",
+          "sugerencia": "Usar nombres que expresen la intención."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 32,
+          "regla": "numero-magico",
+          "mensaje": "Número mágico 1.5 sin nombre que explique su significado.",
+          "sugerencia": "Definir una constante con nombre."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 34,
+          "regla": "numero-magico",
+          "mensaje": "Número mágico 2.75 sin nombre que explique su significado.",
+          "sugerencia": "Definir una constante con nombre."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 45,
+          "regla": "nombre-poco-descriptivo",
+          "mensaje": "Nombre de variable de una letra: 'd'.",
+          "sugerencia": "Usar nombres que expresen la intención."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 45,
+          "regla": "nombre-poco-descriptivo",
+          "mensaje": "Nombre de variable de una letra: 'u'.",
+          "sugerencia": "Usar nombres que expresen la intención."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 45,
+          "regla": "nombre-poco-descriptivo",
+          "mensaje": "Nombre de variable de una letra: 'r'.",
+          "sugerencia": "Usar nombres que expresen la intención."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 52,
+          "regla": "numero-magico",
+          "mensaje": "Número mágico 3 sin nombre que explique su significado.",
+          "sugerencia": "Definir una constante con nombre."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 60,
+          "regla": "except-generico",
+          "mensaje": "Se captura 'Exception' de forma genérica.",
+          "sugerencia": "Capturar excepciones específicas."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 68,
+          "regla": "print-depuracion",
+          "mensaje": "Mensaje de depuración olvidado en el código.",
+          "sugerencia": "Eliminarlo o usar un logger con nivel DEBUG."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 69,
+          "regla": "numero-magico",
+          "mensaje": "Número mágico 5 sin nombre que explique su significado.",
+          "sugerencia": "Definir una constante con nombre."
+        }
+      ],
+      "resumen": {
+        "errores": 6,
+        "malas_practicas": 17
+      }
+    },
+    {
+      "archivo": "ejemplos/cartShoppingAI.js",
+      "lenguaje": "javascript",
+      "lineas_totales": 115,
+      "lineas_codigo": 51,
+      "puntaje_ia": 91.4,
+      "veredicto_ia": "PROBABLEMENTE GENERADO CON IA",
+      "confianza_ia": "media",
+      "indicadores": [
+        {
+          "nombre": "Densidad de comentarios",
+          "valor": 1.0,
+          "peso": 1.0,
+          "evidencia": "106 líneas de comentario por cada 100 de código (la IA suele comentar casi cada bloque; el código humano típico tiene 5-10%).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Comentarios narrativos tipo tutorial",
+          "valor": 1.0,
+          "peso": 1.5,
+          "evidencia": "11 de 15 comentarios describen paso a paso lo que hace la línea siguiente (ej.: “Define the tax rate constant”; “Validate the customer name”; “Ensure the price is valid”).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Documentación sistemática y estructurada",
+          "valor": 1.0,
+          "peso": 1.3,
+          "evidencia": "6/6 funciones/clases documentadas; 6 con formato estructurado (Args/Returns/@param).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Formato perfectamente uniforme",
+          "valor": 0.8,
+          "peso": 1.0,
+          "evidencia": "Consistencia de espaciado/indentación = 80% (0 líneas con espacios sobrantes al final).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Ausencia de rastros humanos",
+          "valor": 1.0,
+          "peso": 1.3,
+          "evidencia": "No hay TODOs, código comentado, prints de depuración ni comentarios informales (el código humano suele tenerlos).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Artefactos típicos de asistentes de IA",
+          "valor": 1.0,
+          "peso": 2.2,
+          "evidencia": "2 línea(s) con marcas de chat/plantilla (placeholders tipo 'your_api_key', 'en un entorno real', emojis, ```...). Ej. línea 85: “// Note: In a real application, discount codes would be vali”.",
+          "solo_si_presente": true
+        },
+        {
+          "nombre": "Validaciones defensivas de plantilla",
+          "valor": 0.5555555555555556,
+          "peso": 0.9,
+          "evidencia": "2 validaciones/manejos de error estereotipados (raise ValueError, throw new IllegalArgumentException, logger.error...).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Bloque de demostración / ejemplo de uso",
+          "valor": 0.7,
+          "peso": 0.8,
+          "evidencia": "Contiene texto de ejemplo/demostración (“Example usage”).",
+          "solo_si_presente": true
+        },
+        {
+          "nombre": "Nombres largos y descriptivos",
+          "valor": 0.8928571428571429,
+          "peso": 1.0,
+          "evidencia": "Longitud media de identificadores: 8.9 caracteres; 0% de nombres muy cortos (a, x1, tmp...).",
+          "solo_si_presente": false
+        }
+      ],
+      "hallazgos": [
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 87,
+          "regla": "igualdad-debil",
+          "mensaje": "Comparación con '=='/'!=' (conversión implícita de tipos).",
+          "sugerencia": "Usar '===' / '!=='."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 88,
+          "regla": "numero-magico",
+          "mensaje": "Número mágico 50 sin nombre que explique su significado.",
+          "sugerencia": "Definir una constante con nombre."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 111,
+          "regla": "numero-magico",
+          "mensaje": "Número mágico 1200 sin nombre que explique su significado.",
+          "sugerencia": "Definir una constante con nombre."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 112,
+          "regla": "numero-magico",
+          "mensaje": "Número mágico 25 sin nombre que explique su significado.",
+          "sugerencia": "Definir una constante con nombre."
+        }
+      ],
+      "resumen": {
+        "errores": 0,
+        "malas_practicas": 4
+      }
+    },
+    {
+      "archivo": "ejemplos/gestor_inventario_ia.py",
+      "lenguaje": "python",
+      "lineas_totales": 189,
+      "lineas_codigo": 100,
+      "puntaje_ia": 89.9,
+      "veredicto_ia": "PROBABLEMENTE GENERADO CON IA",
+      "confianza_ia": "alta",
+      "indicadores": [
+        {
+          "nombre": "Densidad de comentarios",
+          "valor": 0.6000000000000001,
+          "peso": 1.0,
+          "evidencia": "20 líneas de comentario por cada 100 de código (la IA suele comentar casi cada bloque; el código humano típico tiene 5-10%).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Comentarios narrativos tipo tutorial",
+          "valor": 1.0,
+          "peso": 1.5,
+          "evidencia": "11 de 20 comentarios describen paso a paso lo que hace la línea siguiente (ej.: “Create a cursor object”; “Validate the input parameters”; “Handle duplicate product IDs”).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Documentación sistemática y estructurada",
+          "valor": 0.7954545454545455,
+          "peso": 1.3,
+          "evidencia": "11/11 funciones/clases documentadas; 6 con formato estructurado (Args/Returns/@param).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Anotaciones de tipo completas",
+          "valor": 1.0,
+          "peso": 0.8,
+          "evidencia": "100% de parámetros/retornos con type hints (poco habitual en código de estudiantes; casi siempre presente en código de IA).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Formato perfectamente uniforme",
+          "valor": 0.9479166666666666,
+          "peso": 1.0,
+          "evidencia": "Consistencia de espaciado/indentación = 95% (0 líneas con espacios sobrantes al final).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Ausencia de rastros humanos",
+          "valor": 1.0,
+          "peso": 1.3,
+          "evidencia": "No hay TODOs, código comentado, prints de depuración ni comentarios informales (el código humano suele tenerlos).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Artefactos típicos de asistentes de IA",
+          "valor": 1.0,
+          "peso": 2.2,
+          "evidencia": "5 línea(s) con marcas de chat/plantilla (placeholders tipo 'your_api_key', 'en un entorno real', emojis, ```...). Ej. línea 19: “API_KEY = \"your_api_key_here\"  # Replace with your actual AP”.",
+          "solo_si_presente": true
+        },
+        {
+          "nombre": "Validaciones defensivas de plantilla",
+          "valor": 0.7575757575757576,
+          "peso": 0.9,
+          "evidencia": "5 validaciones/manejos de error estereotipados (raise ValueError, throw new IllegalArgumentException, logger.error...).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Bloque de demostración / ejemplo de uso",
+          "valor": 1.0,
+          "peso": 0.8,
+          "evidencia": "Incluye un punto de entrada (main / if __name__ == '__main__') y contiene texto de ejemplo/demostración (“Example usage”).",
+          "solo_si_presente": true
+        },
+        {
+          "nombre": "Nombres largos y descriptivos",
+          "valor": 0.75,
+          "peso": 1.0,
+          "evidencia": "Longitud media de identificadores: 8.0 caracteres; 0% de nombres muy cortos (a, x1, tmp...).",
+          "solo_si_presente": false
+        }
+      ],
+      "hallazgos": [
+        {
+          "tipo": "error",
+          "severidad": "alta",
+          "linea": 145,
+          "regla": "asigna-none",
+          "mensaje": "'.sort()' modifica en el lugar y retorna None; la variable quedará en None.",
+          "sugerencia": "Llamar '.sort()' sin asignar, o usar sorted()/reversed() si se necesita copia."
+        },
+        {
+          "tipo": "error",
+          "severidad": "media",
+          "linea": 116,
+          "regla": "retorno-implicito-none",
+          "mensaje": "'get_product' retorna un valor en algunos caminos, pero en otros termina sin return (retorna None implícitamente).",
+          "sugerencia": "Asegurar un return en todos los caminos de ejecución."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "alta",
+          "linea": 19,
+          "regla": "secreto-hardcodeado",
+          "mensaje": "Credencial/secreto escrito directamente en el código ('API_KEY').",
+          "sugerencia": "Leer secretos desde variables de entorno o un gestor de secretos; nunca versionarlos."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "alta",
+          "linea": 112,
+          "regla": "inyeccion-sql",
+          "mensaje": "Consulta SQL construida concatenando/formateando texto: riesgo de inyección SQL.",
+          "sugerencia": "Usar consultas parametrizadas: cursor.execute('... WHERE id = ?', (valor,))."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 145,
+          "regla": "variable-no-usada",
+          "mensaje": "La variable 'sorted_rows' se asigna en 'calculate_total_value' pero nunca se usa.",
+          "sugerencia": "Eliminarla o usarla; puede indicar un error de lógica."
+        }
+      ],
+      "resumen": {
+        "errores": 2,
+        "malas_practicas": 3
+      }
+    },
+    {
+      "archivo": "ejemplos/notas_estudiante.py",
+      "lenguaje": "python",
+      "lineas_totales": 76,
+      "lineas_codigo": 62,
+      "puntaje_ia": 10.6,
+      "veredicto_ia": "PROBABLEMENTE ESCRITO POR UNA PERSONA",
+      "confianza_ia": "media",
+      "indicadores": [
+        {
+          "nombre": "Densidad de comentarios",
+          "valor": 0.0,
+          "peso": 1.0,
+          "evidencia": "5 líneas de comentario por cada 100 de código (la IA suele comentar casi cada bloque; el código humano típico tiene 5-10%).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Comentarios narrativos tipo tutorial",
+          "valor": 0.0,
+          "peso": 1.5,
+          "evidencia": "0 de 3 comentarios describen paso a paso lo que hace la línea siguiente.",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Documentación sistemática y estructurada",
+          "valor": 0.0,
+          "peso": 1.3,
+          "evidencia": "0/8 funciones/clases documentadas; 0 con formato estructurado (Args/Returns/@param).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Anotaciones de tipo completas",
+          "valor": 0.0,
+          "peso": 0.8,
+          "evidencia": "0% de parámetros/retornos con type hints (poco habitual en código de estudiantes; casi siempre presente en código de IA).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Formato perfectamente uniforme",
+          "valor": 0.9305555555555555,
+          "peso": 1.0,
+          "evidencia": "Consistencia de espaciado/indentación = 93% (0 líneas con espacios sobrantes al final).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Ausencia de rastros humanos",
+          "valor": 0.0,
+          "peso": 1.3,
+          "evidencia": "Rastros humanos encontrados → TODO/FIXME: 1, código comentado: 1, prints de depuración: 1, mezcla camelCase/snake_case: 1",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Validaciones defensivas de plantilla",
+          "valor": 0.0,
+          "peso": 0.9,
+          "evidencia": "0 validaciones/manejos de error estereotipados (raise ValueError, throw new IllegalArgumentException, logger.error...).",
+          "solo_si_presente": false
+        },
+        {
+          "nombre": "Nombres largos y descriptivos",
+          "valor": 0.0,
+          "peso": 1.0,
+          "evidencia": "Longitud media de identificadores: 4.3 caracteres; 36% de nombres muy cortos (a, x1, tmp...).",
+          "solo_si_presente": false
+        }
+      ],
+      "hallazgos": [
+        {
+          "tipo": "error",
+          "severidad": "alta",
+          "linea": 50,
+          "regla": "nombre-no-definido",
+          "mensaje": "Se usa 'nfinal' pero nunca se define ni importa (NameError en ejecución).",
+          "sugerencia": "Definir/importar la variable o corregir el nombre (posible error tipográfico)."
+        },
+        {
+          "tipo": "error",
+          "severidad": "alta",
+          "linea": 53,
+          "regla": "bucle-infinito",
+          "mensaje": "'while True' sin break/return/raise: bucle infinito.",
+          "sugerencia": "Agregar una condición de salida."
+        },
+        {
+          "tipo": "error",
+          "severidad": "alta",
+          "linea": 58,
+          "regla": "argumentos-incorrectos",
+          "mensaje": "'agregarAlumno()' recibe 4 argumento(s) pero espera 2..3 (definida en línea 11) → TypeError.",
+          "sugerencia": "Ajustar la llamada a la firma de la función."
+        },
+        {
+          "tipo": "error",
+          "severidad": "alta",
+          "linea": 65,
+          "regla": "asigna-none",
+          "mensaje": "'.sort()' modifica en el lugar y retorna None; la variable quedará en None.",
+          "sugerencia": "Llamar '.sort()' sin asignar, o usar sorted()/reversed() si se necesita copia."
+        },
+        {
+          "tipo": "error",
+          "severidad": "alta",
+          "linea": 69,
+          "regla": "division-por-cero",
+          "mensaje": "División entre la constante 0 (ZeroDivisionError).",
+          "sugerencia": "Corregir el divisor o validar que no sea cero antes de dividir."
+        },
+        {
+          "tipo": "error",
+          "severidad": "media",
+          "linea": 11,
+          "regla": "default-mutable",
+          "mensaje": "'agregarAlumno' usa un valor por defecto mutable: se comparte entre llamadas (bug latente).",
+          "sugerencia": "Usar None como defecto y crear la lista/dict dentro de la función."
+        },
+        {
+          "tipo": "error",
+          "severidad": "media",
+          "linea": 20,
+          "regla": "retorno-inconsistente",
+          "mensaje": "'promedio' a veces retorna un valor y a veces 'return' vacío (None).",
+          "sugerencia": "Retornar siempre un valor del mismo tipo o lanzar una excepción."
+        },
+        {
+          "tipo": "error",
+          "severidad": "media",
+          "linea": 23,
+          "regla": "retorno-implicito-none",
+          "mensaje": "'aprobados' retorna un valor en algunos caminos, pero en otros termina sin return (retorna None implícitamente).",
+          "sugerencia": "Asegurar un return en todos los caminos de ejecución."
+        },
+        {
+          "tipo": "error",
+          "severidad": "media",
+          "linea": 29,
+          "regla": "codigo-inalcanzable",
+          "mensaje": "Código inalcanzable después de 'return' (línea 28); nunca se ejecutará.",
+          "sugerencia": "Eliminar el código muerto o revisar la lógica del flujo."
+        },
+        {
+          "tipo": "error",
+          "severidad": "media",
+          "linea": 61,
+          "regla": "is-con-literal",
+          "mensaje": "Se compara con 'is' contra un literal; compara identidad, no valor.",
+          "sugerencia": "Usar '==' / '!=' para comparar valores."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "alta",
+          "linea": 9,
+          "regla": "secreto-hardcodeado",
+          "mensaje": "Credencial/secreto escrito directamente en el código ('password').",
+          "sugerencia": "Leer secretos desde variables de entorno o un gestor de secretos; nunca versionarlos."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "alta",
+          "linea": 42,
+          "regla": "except-desnudo",
+          "mensaje": "'except:' sin tipo captura TODO (incluso KeyboardInterrupt/SystemExit) y además silencia el error.",
+          "sugerencia": "Capturar excepciones específicas (ValueError, KeyError, ...)."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "media",
+          "linea": 38,
+          "regla": "recurso-sin-with",
+          "mensaje": "Archivo abierto sin 'with': puede quedar abierto si ocurre una excepción.",
+          "sugerencia": "Usar 'with open(...) as f:' (cierre automático)."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "media",
+          "linea": 70,
+          "regla": "oculta-builtin",
+          "mensaje": "El nombre 'max' oculta la función integrada de Python.",
+          "sugerencia": "Usar un nombre más descriptivo (p.ej. 'lista_alumnos')."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 1,
+          "regla": "import-no-usado",
+          "mensaje": "'os' se importa pero no se usa.",
+          "sugerencia": "Eliminar el import innecesario."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 1,
+          "regla": "import-no-usado",
+          "mensaje": "'sys' se importa pero no se usa.",
+          "sugerencia": "Eliminar el import innecesario."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 2,
+          "regla": "import-no-usado",
+          "mensaje": "'math' se importa pero no se usa.",
+          "sugerencia": "Eliminar el import innecesario."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 5,
+          "regla": "codigo-pendiente",
+          "mensaje": "Marcador TODO/FIXME: hay código incompleto o pendiente de corrección.",
+          "sugerencia": "Completar la tarea o registrarla en el gestor de incidencias."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 8,
+          "regla": "nombre-poco-descriptivo",
+          "mensaje": "Nombre de variable de una letra: 'p'.",
+          "sugerencia": "Usar nombres que expresen la intención."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 11,
+          "regla": "nombre-funcion",
+          "mensaje": "La función 'agregarAlumno' no usa snake_case.",
+          "sugerencia": "Renombrar en snake_case (PEP 8)."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 15,
+          "regla": "sin-documentacion",
+          "mensaje": "5 función(es) pública(s) sin docstring: promedio, aprobados, leer_archivo, menu, estadisticas.",
+          "sugerencia": "Documentar propósito, parámetros y retorno de las funciones públicas."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 16,
+          "regla": "nombre-poco-descriptivo",
+          "mensaje": "Nombre de variable de una letra: 's'.",
+          "sugerencia": "Usar nombres que expresen la intención."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 17,
+          "regla": "range-len",
+          "mensaje": "Iteración con 'range(len(...))'.",
+          "sugerencia": "Iterar directamente o usar enumerate()."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 26,
+          "regla": "numero-magico",
+          "mensaje": "Número mágico 10.5 sin nombre que explique su significado.",
+          "sugerencia": "Definir una constante con nombre (p.ej. NOTA_MINIMA = 11)."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 35,
+          "regla": "print-depuracion",
+          "mensaje": "Mensaje de depuración olvidado en el código.",
+          "sugerencia": "Eliminarlo o usar un logger con nivel DEBUG."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 41,
+          "regla": "variable-no-usada",
+          "mensaje": "La variable 'num' se asigna en 'leer_archivo' pero nunca se usa.",
+          "sugerencia": "Eliminarla o usarla; puede indicar un error de lógica."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 47,
+          "regla": "numero-magico",
+          "mensaje": "Número mágico 0.4 sin nombre que explique su significado.",
+          "sugerencia": "Definir una constante con nombre (p.ej. NOTA_MINIMA = 11)."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 47,
+          "regla": "numero-magico",
+          "mensaje": "Número mágico 0.3 sin nombre que explique su significado.",
+          "sugerencia": "Definir una constante con nombre (p.ej. NOTA_MINIMA = 11)."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 48,
+          "regla": "numero-magico",
+          "mensaje": "Número mágico 20 sin nombre que explique su significado.",
+          "sugerencia": "Definir una constante con nombre (p.ej. NOTA_MINIMA = 11)."
+        },
+        {
+          "tipo": "mala_practica",
+          "severidad": "baja",
+          "linea": 65,
+          "regla": "variable-no-usada",
+          "mensaje": "La variable 'ordenada' se asigna en 'estadisticas' pero nunca se usa.",
+          "sugerencia": "Eliminarla o usarla; puede indicar un error de lógica."
+        }
+      ],
+      "resumen": {
+        "errores": 10,
+        "malas_practicas": 20
+      }
+    }
+  ]
+}

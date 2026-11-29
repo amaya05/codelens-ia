@@ -1,0 +1,13 @@
+{
+  "max_lineas_funcion": 40,
+  "max_parametros": 4,
+  "max_anidamiento": 3,
+  "max_complejidad": 8,
+  "max_largo_linea": 120,
+  "max_lineas_archivo": 400,
+  "min_lineas_duplicadas": 5,
+  "numeros_permitidos": [0, 1, -1, 2, 10, 100],
+  "max_reportes_por_regla": 8,
+  "umbral_ia_alto": 60,
+  "umbral_ia_bajo": 40
+}

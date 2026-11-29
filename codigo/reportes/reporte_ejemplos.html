@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reporte CodeLens-IA</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#6b7280;--line:#e5e7eb;--acc:#3b5bdb}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#1d2330;color:#fff;padding:28px 32px}header h1{margin:0;font-size:24px}header p{margin:4px 0 0;color:#aab}
+main{max-width:1100px;margin:0 auto;padding:24px 20px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.big{font-size:36px;font-weight:700;margin:4px 0}.muted{color:var(--mut);font-size:13px}
+.file{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
+.file h2{margin:0 0 14px;font-size:20px}.file h2 small{color:var(--mut);font-weight:400;font-size:13px;margin-left:6px}
+.file>h3{margin:22px 0 8px;font-size:16px}
+.grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.gauge-card{text-align:center}
+.gauge{width:130px;height:130px;border-radius:50%;margin:8px auto;background:conic-gradient(var(--c) calc(var(--p)*1%),#eceef2 0);display:grid;place-items:center}
+.gauge>div{width:100px;height:100px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
+.gauge b{font-size:32px;line-height:1}.gauge span{color:var(--mut);font-size:12px}
+.verdict{font-weight:700;margin:6px 0 2px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mut);text-transform:uppercase}
+.bar{white-space:nowrap;width:170px}.track{display:inline-block;width:110px;height:8px;background:#eceef2;border-radius:4px;vertical-align:middle;margin-right:6px}
+.fill{height:100%;background:var(--acc);border-radius:4px}
+.sev{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;text-transform:uppercase}
+.sev.alta{background:#fde2e1;color:#b42318}.sev.media{background:#fef0c7;color:#93370d}.sev.baja{background:#e0eaff;color:#2d4fa3}
+.num{font-variant-numeric:tabular-nums;color:var(--mut)}.sug{color:var(--mut);font-size:13px;margin-top:2px}
+code{background:#f1f3f6;padding:1px 5px;border-radius:4px;font-size:12px}.ok{color:#1e8449}
+details{margin-top:18px}summary{cursor:pointer;color:var(--acc)}
+pre.src{background:#0f1420;color:#e6e6e6;padding:14px;border-radius:10px;overflow:auto;font-size:12.5px;line-height:1.45}
+.ln{display:inline-block;width:3em;color:#6b7280;user-select:none}
+.note{font-size:13px;color:var(--mut);border-left:3px solid var(--line);padding-left:12px}
+</style></head><body>
+<header><h1>CodeLens-IA · Reporte de análisis de código</h1>
+<p>Detección de IA · Errores · Malas prácticas — generado el 21/11/2026 15:25 · v1.0</p></header>
+<main>
+<div class="sum">
+  <div class="card"><h3>Archivos</h3><p class="big">4</p></div>
+  <div class="card"><h3>Puntaje IA promedio</h3><p class="big" style="color:#d68910">53</p></div>
+  <div class="card"><h3>Errores</h3><p class="big">18</p></div>
+  <div class="card"><h3>Malas prácticas</h3><p class="big">44</p></div>
+</div>
+<div class="card"><table><thead><tr><th>Archivo</th><th>Lenguaje</th><th>IA</th><th>Errores</th><th>Malas prácticas</th></tr></thead>
+<tbody><tr><td><a href='#f0'>Biblioteca.java</a></td><td>java</td><td style='color:#1e8449;font-weight:600'>20</td><td>6</td><td>17</td></tr><tr><td><a href='#f1'>cartShoppingAI.js</a></td><td>javascript</td><td style='color:#c0392b;font-weight:600'>91</td><td>0</td><td>4</td></tr><tr><td><a href='#f2'>gestor_inventario_ia.py</a></td><td>python</td><td style='color:#c0392b;font-weight:600'>90</td><td>2</td><td>3</td></tr><tr><td><a href='#f3'>notas_estudiante.py</a></td><td>python</td><td style='color:#1e8449;font-weight:600'>11</td><td>10</td><td>20</td></tr></tbody></table></div>
+
+<section class="file" id="f0">
+  <h2>Biblioteca.java <small>java · 72 líneas · 63 de código</small></h2>
+  <div class="grid">
+    <div class="card gauge-card">
+      <h3>1 · ¿Generado con IA?</h3>
+      <div class="gauge" style="--p:20.3;--c:#1e8449"><div><b>20</b><span>/100</span></div></div>
+      <p class="verdict" style="color:#1e8449">PROBABLEMENTE ESCRITO POR UNA PERSONA</p>
+      <p class="muted">Confianza del análisis: media</p>
+    </div>
+    <div class="card"><h3>2 · Errores</h3><p class="big">6</p>
+      <p class="muted">alta 4 · media 2 · baja 0</p></div>
+    <div class="card"><h3>3 · Malas prácticas</h3><p class="big">17</p>
+      <p class="muted">alta 2 · media 2 · baja 13</p></div>
+  </div>
+  <h3>Indicadores de autoría por IA</h3>
+  <table class="ind"><thead><tr><th>Indicador</th><th>Señal</th><th>Evidencia</th></tr></thead><tbody><tr><td>Formato perfectamente uniforme</td><td class='bar'><div class='track'><div class='fill' style='width:82%'></div></div><span>82%</span></td><td class='muted'>Consistencia de espaciado/indentación = 82% (0 líneas con espacios sobrantes al final).</td></tr><tr><td>Ausencia de rastros humanos</td><td class='bar'><div class='track'><div class='fill' style='width:50%'></div></div><span>50%</span></td><td class='muted'>Rastros humanos encontrados → código comentado: 1, prints de depuración: 1</td></tr><tr><td>Bloque de demostración / ejemplo de uso</td><td class='bar'><div class='track'><div class='fill' style='width:40%'></div></div><span>40%</span></td><td class='muted'>Incluye un punto de entrada (main / if __name__ == &#x27;__main__&#x27;).</td></tr><tr><td>Densidad de comentarios</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>3 líneas de comentario por cada 100 de código (la IA suele comentar casi cada bloque; el código humano típico tiene 5-10%).</td></tr><tr><td>Comentarios narrativos tipo tutorial</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>0 de 2 comentarios describen paso a paso lo que hace la línea siguiente.</td></tr><tr><td>Documentación sistemática y estructurada</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>0/5 funciones/clases documentadas; 0 con formato estructurado (Args/Returns/@param).</td></tr><tr><td>Validaciones defensivas de plantilla</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>0 validaciones/manejos de error estereotipados (raise ValueError, throw new IllegalArgumentException, logger.error...).</td></tr><tr><td>Nombres largos y descriptivos</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>Longitud media de identificadores: 3.0 caracteres; 45% de nombres muy cortos (a, x1, tmp...).</td></tr></tbody></table>
+  <h3>Errores detectados</h3><table class='find'><thead><tr><th>Severidad</th><th>Línea</th><th>Regla</th><th>Descripción y sugerencia</th></tr></thead><tbody><tr><td><span class='sev alta'>alta</span></td><td class='num'>11</td><td><code>comparacion-strings</code></td><td>Strings comparados con &#x27;==&#x27;/&#x27;!=&#x27;: se comparan referencias/punteros, no el contenido.<div class='sug'>↳ Usar .equals() en Java o strcmp() en C/C++ (o std::string ==).</div></td></tr><tr><td><span class='sev alta'>alta</span></td><td class='num'>20</td><td><code>comparacion-strings</code></td><td>&#x27;libros.get(i) == t&#x27; compara referencias de String, no su contenido.<div class='sug'>↳ Usar a.equals(b) (o Objects.equals(a, b)).</div></td></tr><tr><td><span class='sev alta'>alta</span></td><td class='num'>39</td><td><code>asignacion-en-condicion</code></td><td>Asignación &#x27;=&#x27; dentro de la condición del &#x27;if&#x27; (¿quiso decir &#x27;==&#x27;?).<div class='sug'>↳ Usar &#x27;==&#x27; (o &#x27;===&#x27; en JS) para comparar.</div></td></tr><tr><td><span class='sev alta'>alta</span></td><td class='num'>69</td><td><code>division-por-cero</code></td><td>División/módulo entre la constante 0.<div class='sug'>↳ Corregir el divisor o validarlo antes.</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>22</td><td><code>codigo-inalcanzable</code></td><td>Código inalcanzable después de &#x27;return&#x27; (línea 21).<div class='sug'>↳ Eliminar el código muerto o revisar la lógica.</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>33</td><td><code>switch-sin-break</code></td><td>Posible &#x27;case&#x27; sin break: la ejecución continúa en el siguiente caso (fall-through).<div class='sug'>↳ Agregar &#x27;break&#x27; (o comentar explícitamente &#x27;// fall through&#x27; si es intencional).</div></td></tr></tbody></table>
+  <h3>Malas prácticas detectadas</h3><table class='find'><thead><tr><th>Severidad</th><th>Línea</th><th>Regla</th><th>Descripción y sugerencia</th></tr></thead><tbody><tr><td><span class='sev alta'>alta</span></td><td class='num'>8</td><td><code>secreto-hardcodeado</code></td><td>Credencial/secreto escrito directamente en el código (&#x27;clave&#x27;).<div class='sug'>↳ Leer secretos desde variables de entorno o un gestor de secretos; nunca versionarlos.</div></td></tr><tr><td><span class='sev alta'>alta</span></td><td class='num'>60</td><td><code>excepcion-silenciada</code></td><td>Bloque catch vacío: el error se ignora silenciosamente.<div class='sug'>↳ Registrar el error (logger) o manejarlo; nunca dejarlo vacío.</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>45</td><td><code>demasiados-parametros</code></td><td>&#x27;prestar&#x27; recibe 7 parámetros (máx. 5).<div class='sug'>↳ Agrupar parámetros en un objeto.</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>45</td><td><code>anidamiento-profundo</code></td><td>&#x27;prestar&#x27; tiene 6 niveles de anidamiento (máx. 4).<div class='sug'>↳ Usar retornos tempranos o extraer funciones.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>7</td><td><code>nombre-poco-descriptivo</code></td><td>Nombre de variable de una letra: &#x27;c&#x27;.<div class='sug'>↳ Usar nombres que expresen la intención.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>10</td><td><code>nombre-funcion</code></td><td>El método &#x27;Agregar&#x27; debería usar camelCase.<div class='sug'>↳ Renombrar en camelCase.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>10</td><td><code>nombre-poco-descriptivo</code></td><td>Nombre de variable de una letra: &#x27;l&#x27;.<div class='sug'>↳ Usar nombres que expresen la intención.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>18</td><td><code>nombre-poco-descriptivo</code></td><td>Nombre de variable de una letra: &#x27;t&#x27;.<div class='sug'>↳ Usar nombres que expresen la intención.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>32</td><td><code>numero-magico</code></td><td>Número mágico 1.5 sin nombre que explique su significado.<div class='sug'>↳ Definir una constante con nombre.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>34</td><td><code>numero-magico</code></td><td>Número mágico 2.75 sin nombre que explique su significado.<div class='sug'>↳ Definir una constante con nombre.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>45</td><td><code>nombre-poco-descriptivo</code></td><td>Nombre de variable de una letra: &#x27;d&#x27;.<div class='sug'>↳ Usar nombres que expresen la intención.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>45</td><td><code>nombre-poco-descriptivo</code></td><td>Nombre de variable de una letra: &#x27;u&#x27;.<div class='sug'>↳ Usar nombres que expresen la intención.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>45</td><td><code>nombre-poco-descriptivo</code></td><td>Nombre de variable de una letra: &#x27;r&#x27;.<div class='sug'>↳ Usar nombres que expresen la intención.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>52</td><td><code>numero-magico</code></td><td>Número mágico 3 sin nombre que explique su significado.<div class='sug'>↳ Definir una constante con nombre.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>60</td><td><code>except-generico</code></td><td>Se captura &#x27;Exception&#x27; de forma genérica.<div class='sug'>↳ Capturar excepciones específicas.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>68</td><td><code>print-depuracion</code></td><td>Mensaje de depuración olvidado en el código.<div class='sug'>↳ Eliminarlo o usar un logger con nivel DEBUG.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>69</td><td><code>numero-magico</code></td><td>Número mágico 5 sin nombre que explique su significado.<div class='sug'>↳ Definir una constante con nombre.</div></td></tr></tbody></table>
+  <details><summary>Ver código fuente analizado</summary><pre class="src"><span class='ln'>1</span>import java.util.*;
+<span class='ln'>2</span>
+<span class='ln'>3</span>// clase biblioteca para el lab 3
+<span class='ln'>4</span>public class Biblioteca {
+<span class='ln'>5</span>
+<span class='ln'>6</span>    static ArrayList&lt;String&gt; libros = new ArrayList&lt;&gt;();
+<span class='ln'>7</span>    static int c = 0;
+<span class='ln'>8</span>    String clave = &quot;root1234&quot;;
+<span class='ln'>9</span>
+<span class='ln'>10</span>    public static void Agregar(String l) {
+<span class='ln'>11</span>        if(l == &quot;&quot;) {
+<span class='ln'>12</span>            System.out.println(&quot;vacio&quot;);
+<span class='ln'>13</span>        }
+<span class='ln'>14</span>        libros.add(l);
+<span class='ln'>15</span>        c++;
+<span class='ln'>16</span>    }
+<span class='ln'>17</span>
+<span class='ln'>18</span>    public static int buscar(String t) {
+<span class='ln'>19</span>        for(int i=0;i&lt;libros.size();i++) {
+<span class='ln'>20</span>            if(libros.get(i) == t) {
+<span class='ln'>21</span>                return i;
+<span class='ln'>22</span>                System.out.println(&quot;encontrado&quot;);
+<span class='ln'>23</span>            }
+<span class='ln'>24</span>        }
+<span class='ln'>25</span>        return -1;
+<span class='ln'>26</span>    }
+<span class='ln'>27</span>
+<span class='ln'>28</span>    public static double multa(int dias, int tipo) {
+<span class='ln'>29</span>        double m = 0;
+<span class='ln'>30</span>        switch(tipo) {
+<span class='ln'>31</span>            case 1:
+<span class='ln'>32</span>                m = dias * 1.5;
+<span class='ln'>33</span>            case 2:
+<span class='ln'>34</span>                m = dias * 2.75;
+<span class='ln'>35</span>                break;
+<span class='ln'>36</span>            default:
+<span class='ln'>37</span>                m = 0;
+<span class='ln'>38</span>        }
+<span class='ln'>39</span>        if (m = 0) {
+<span class='ln'>40</span>            System.out.println(&quot;sin multa&quot;);
+<span class='ln'>41</span>        }
+<span class='ln'>42</span>        return m;
+<span class='ln'>43</span>    }
+<span class='ln'>44</span>
+<span class='ln'>45</span>    public static void prestar(String t, int d, int u, String n, String f, boolean r, int extra) {
+<span class='ln'>46</span>        try {
+<span class='ln'>47</span>            int idx = buscar(t);
+<span class='ln'>48</span>            libros.remove(idx);
+<span class='ln'>49</span>            if (d &gt; 0) {
+<span class='ln'>50</span>                if (u &gt; 0) {
+<span class='ln'>51</span>                    if (r) {
+<span class='ln'>52</span>                        if (extra &gt; 3) {
+<span class='ln'>53</span>                            if (n != null) {
+<span class='ln'>54</span>                                System.out.println(&quot;prestado &quot; + t + &quot; a &quot; + n);
+<span class='ln'>55</span>                            }
+<span class='ln'>56</span>                        }
+<span class='ln'>57</span>                    }
+<span class='ln'>58</span>                }
+<span class='ln'>59</span>            }
+<span class='ln'>60</span>        } catch (Exception e) {
+<span class='ln'>61</span>        }
+<span class='ln'>62</span>    }
+<span class='ln'>63</span>
+<span class='ln'>64</span>    public static void main(String[] args) {
+<span class='ln'>65</span>        Agregar(&quot;Don Quijote&quot;);
+<span class='ln'>66</span>        Agregar(&quot;Cien años de soledad&quot;);
+<span class='ln'>67</span>        //System.out.println(libros);
+<span class='ln'>68</span>        System.out.println(&quot;aqui &quot; + buscar(&quot;Don Quijote&quot;));
+<span class='ln'>69</span>        double total = multa(5, 1) / 0;
+<span class='ln'>70</span>        System.out.println(total);
+<span class='ln'>71</span>    }
+<span class='ln'>72</span>}
+</pre></details>
+</section>
+<section class="file" id="f1">
+  <h2>cartShoppingAI.js <small>javascript · 115 líneas · 51 de código</small></h2>
+  <div class="grid">
+    <div class="card gauge-card">
+      <h3>1 · ¿Generado con IA?</h3>
+      <div class="gauge" style="--p:91.4;--c:#c0392b"><div><b>91</b><span>/100</span></div></div>
+      <p class="verdict" style="color:#c0392b">PROBABLEMENTE GENERADO CON IA</p>
+      <p class="muted">Confianza del análisis: media</p>
+    </div>
+    <div class="card"><h3>2 · Errores</h3><p class="big">0</p>
+      <p class="muted">alta 0 · media 0 · baja 0</p></div>
+    <div class="card"><h3>3 · Malas prácticas</h3><p class="big">4</p>
+      <p class="muted">alta 0 · media 0 · baja 4</p></div>
+  </div>
+  <h3>Indicadores de autoría por IA</h3>
+  <table class="ind"><thead><tr><th>Indicador</th><th>Señal</th><th>Evidencia</th></tr></thead><tbody><tr><td>Artefactos típicos de asistentes de IA</td><td class='bar'><div class='track'><div class='fill' style='width:100%'></div></div><span>100%</span></td><td class='muted'>2 línea(s) con marcas de chat/plantilla (placeholders tipo &#x27;your_api_key&#x27;, &#x27;en un entorno real&#x27;, emojis, ```...). Ej. línea 85: “// Note: In a real application, discount codes would be vali”.</td></tr><tr><td>Comentarios narrativos tipo tutorial</td><td class='bar'><div class='track'><div class='fill' style='width:100%'></div></div><span>100%</span></td><td class='muted'>11 de 15 comentarios describen paso a paso lo que hace la línea siguiente (ej.: “Define the tax rate constant”; “Validate the customer name”; “Ensure the price is valid”).</td></tr><tr><td>Documentación sistemática y estructurada</td><td class='bar'><div class='track'><div class='fill' style='width:100%'></div></div><span>100%</span></td><td class='muted'>6/6 funciones/clases documentadas; 6 con formato estructurado (Args/Returns/@param).</td></tr><tr><td>Ausencia de rastros humanos</td><td class='bar'><div class='track'><div class='fill' style='width:100%'></div></div><span>100%</span></td><td class='muted'>No hay TODOs, código comentado, prints de depuración ni comentarios informales (el código humano suele tenerlos).</td></tr><tr><td>Densidad de comentarios</td><td class='bar'><div class='track'><div class='fill' style='width:100%'></div></div><span>100%</span></td><td class='muted'>106 líneas de comentario por cada 100 de código (la IA suele comentar casi cada bloque; el código humano típico tiene 5-10%).</td></tr><tr><td>Nombres largos y descriptivos</td><td class='bar'><div class='track'><div class='fill' style='width:89%'></div></div><span>89%</span></td><td class='muted'>Longitud media de identificadores: 8.9 caracteres; 0% de nombres muy cortos (a, x1, tmp...).</td></tr><tr><td>Formato perfectamente uniforme</td><td class='bar'><div class='track'><div class='fill' style='width:80%'></div></div><span>80%</span></td><td class='muted'>Consistencia de espaciado/indentación = 80% (0 líneas con espacios sobrantes al final).</td></tr><tr><td>Bloque de demostración / ejemplo de uso</td><td class='bar'><div class='track'><div class='fill' style='width:70%'></div></div><span>70%</span></td><td class='muted'>Contiene texto de ejemplo/demostración (“Example usage”).</td></tr><tr><td>Validaciones defensivas de plantilla</td><td class='bar'><div class='track'><div class='fill' style='width:56%'></div></div><span>56%</span></td><td class='muted'>2 validaciones/manejos de error estereotipados (raise ValueError, throw new IllegalArgumentException, logger.error...).</td></tr></tbody></table>
+  <h3>Errores detectados</h3><p class='ok'>✔ No se encontraron problemas en esta categoría.</p>
+  <h3>Malas prácticas detectadas</h3><table class='find'><thead><tr><th>Severidad</th><th>Línea</th><th>Regla</th><th>Descripción y sugerencia</th></tr></thead><tbody><tr><td><span class='sev baja'>baja</span></td><td class='num'>87</td><td><code>igualdad-debil</code></td><td>Comparación con &#x27;==&#x27;/&#x27;!=&#x27; (conversión implícita de tipos).<div class='sug'>↳ Usar &#x27;===&#x27; / &#x27;!==&#x27;.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>88</td><td><code>numero-magico</code></td><td>Número mágico 50 sin nombre que explique su significado.<div class='sug'>↳ Definir una constante con nombre.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>111</td><td><code>numero-magico</code></td><td>Número mágico 1200 sin nombre que explique su significado.<div class='sug'>↳ Definir una constante con nombre.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>112</td><td><code>numero-magico</code></td><td>Número mágico 25 sin nombre que explique su significado.<div class='sug'>↳ Definir una constante con nombre.</div></td></tr></tbody></table>
+  <details><summary>Ver código fuente analizado</summary><pre class="src"><span class='ln'>1</span>/**
+<span class='ln'>2</span> * Shopping Cart Module
+<span class='ln'>3</span> *
+<span class='ln'>4</span> * This module provides a simple shopping cart implementation with support
+<span class='ln'>5</span> * for adding items, removing items, applying discounts and calculating totals.
+<span class='ln'>6</span> */
+<span class='ln'>7</span>
+<span class='ln'>8</span>&#x27;use strict&#x27;;
+<span class='ln'>9</span>
+<span class='ln'>10</span>// Define the tax rate constant
+<span class='ln'>11</span>const TAX_RATE = 0.18;
+<span class='ln'>12</span>
+<span class='ln'>13</span>/**
+<span class='ln'>14</span> * Represents a shopping cart.
+<span class='ln'>15</span> */
+<span class='ln'>16</span>class ShoppingCart {
+<span class='ln'>17</span>  /**
+<span class='ln'>18</span>   * Creates a new shopping cart.
+<span class='ln'>19</span>   * @param {string} customerName - The name of the customer.
+<span class='ln'>20</span>   */
+<span class='ln'>21</span>  constructor(customerName) {
+<span class='ln'>22</span>    // Validate the customer name
+<span class='ln'>23</span>    if (typeof customerName !== &#x27;string&#x27; || customerName.trim() === &#x27;&#x27;) {
+<span class='ln'>24</span>      throw new TypeError(&#x27;Customer name must be a non-empty string&#x27;);
+<span class='ln'>25</span>    }
+<span class='ln'>26</span>    this.customerName = customerName;
+<span class='ln'>27</span>    this.items = [];
+<span class='ln'>28</span>  }
+<span class='ln'>29</span>
+<span class='ln'>30</span>  /**
+<span class='ln'>31</span>   * Adds an item to the cart.
+<span class='ln'>32</span>   * @param {string} name - The item name.
+<span class='ln'>33</span>   * @param {number} price - The unit price.
+<span class='ln'>34</span>   * @param {number} quantity - The quantity to add.
+<span class='ln'>35</span>   * @returns {void}
+<span class='ln'>36</span>   */
+<span class='ln'>37</span>  addItem(name, price, quantity = 1) {
+<span class='ln'>38</span>    // Ensure the price is valid
+<span class='ln'>39</span>    if (price &lt; 0) {
+<span class='ln'>40</span>      throw new RangeError(&#x27;Price cannot be negative&#x27;);
+<span class='ln'>41</span>    }
+<span class='ln'>42</span>    // Check if the item already exists in the cart
+<span class='ln'>43</span>    const existingItem = this.items.find((item) =&gt; item.name === name);
+<span class='ln'>44</span>    if (existingItem) {
+<span class='ln'>45</span>      // Update the quantity of the existing item
+<span class='ln'>46</span>      existingItem.quantity += quantity;
+<span class='ln'>47</span>    } else {
+<span class='ln'>48</span>      // Add a new item to the cart
+<span class='ln'>49</span>      this.items.push({ name, price, quantity });
+<span class='ln'>50</span>    }
+<span class='ln'>51</span>  }
+<span class='ln'>52</span>
+<span class='ln'>53</span>  /**
+<span class='ln'>54</span>   * Removes an item from the cart by name.
+<span class='ln'>55</span>   * @param {string} name - The name of the item to remove.
+<span class='ln'>56</span>   * @returns {boolean} True if the item was removed, false otherwise.
+<span class='ln'>57</span>   */
+<span class='ln'>58</span>  removeItem(name) {
+<span class='ln'>59</span>    // Find the index of the item
+<span class='ln'>60</span>    const index = this.items.findIndex((item) =&gt; item.name === name);
+<span class='ln'>61</span>    // Return false if the item is not found
+<span class='ln'>62</span>    if (index === -1) {
+<span class='ln'>63</span>      return false;
+<span class='ln'>64</span>    }
+<span class='ln'>65</span>    // Remove the item from the array
+<span class='ln'>66</span>    this.items.splice(index, 1);
+<span class='ln'>67</span>    return true;
+<span class='ln'>68</span>  }
+<span class='ln'>69</span>
+<span class='ln'>70</span>  /**
+<span class='ln'>71</span>   * Calculates the subtotal of the cart.
+<span class='ln'>72</span>   * @returns {number} The subtotal before taxes.
+<span class='ln'>73</span>   */
+<span class='ln'>74</span>  getSubtotal() {
+<span class='ln'>75</span>    // Sum the price of each item multiplied by its quantity
+<span class='ln'>76</span>    return this.items.reduce((total, item) =&gt; total + item.price * item.quantity, 0);
+<span class='ln'>77</span>  }
+<span class='ln'>78</span>
+<span class='ln'>79</span>  /**
+<span class='ln'>80</span>   * Applies a discount code to the cart.
+<span class='ln'>81</span>   * @param {string} code - The discount code.
+<span class='ln'>82</span>   * @returns {number} The discount percentage applied.
+<span class='ln'>83</span>   */
+<span class='ln'>84</span>  applyDiscount(code) {
+<span class='ln'>85</span>    // Note: In a real application, discount codes would be validated against a server
+<span class='ln'>86</span>    const discounts = { SAVE10: 10, SAVE20: 20 };
+<span class='ln'>87</span>    if (code == &#x27;SAVE50&#x27;) {
+<span class='ln'>88</span>      return 50;
+<span class='ln'>89</span>    }
+<span class='ln'>90</span>    return discounts[code] || 0;
+<span class='ln'>91</span>  }
+<span class='ln'>92</span>
+<span class='ln'>93</span>  /**
+<span class='ln'>94</span>   * Calculates the final total including taxes.
+<span class='ln'>95</span>   * @param {string} [discountCode] - Optional discount code.
+<span class='ln'>96</span>   * @returns {number} The total amount to pay.
+<span class='ln'>97</span>   */
+<span class='ln'>98</span>  getTotal(discountCode) {
+<span class='ln'>99</span>    // Calculate the subtotal
+<span class='ln'>100</span>    const subtotal = this.getSubtotal();
+<span class='ln'>101</span>    // Apply the discount if provided
+<span class='ln'>102</span>    const discount = discountCode ? this.applyDiscount(discountCode) : 0;
+<span class='ln'>103</span>    const discounted = subtotal * (1 - discount / 100);
+<span class='ln'>104</span>    // Add taxes to the discounted amount
+<span class='ln'>105</span>    return Number((discounted * (1 + TAX_RATE)).toFixed(2));
+<span class='ln'>106</span>  }
+<span class='ln'>107</span>}
+<span class='ln'>108</span>
+<span class='ln'>109</span>// Example usage
+<span class='ln'>110</span>const cart = new ShoppingCart(&#x27;Alice&#x27;);
+<span class='ln'>111</span>cart.addItem(&#x27;Laptop&#x27;, 1200, 1);
+<span class='ln'>112</span>cart.addItem(&#x27;Mouse&#x27;, 25, 2);
+<span class='ln'>113</span>console.log(`✅ Total: $${cart.getTotal(&#x27;SAVE10&#x27;)}`);
+<span class='ln'>114</span>
+<span class='ln'>115</span>module.exports = ShoppingCart;
+</pre></details>
+</section>
+<section class="file" id="f2">
+  <h2>gestor_inventario_ia.py <small>python · 189 líneas · 100 de código</small></h2>
+  <div class="grid">
+    <div class="card gauge-card">
+      <h3>1 · ¿Generado con IA?</h3>
+      <div class="gauge" style="--p:89.9;--c:#c0392b"><div><b>90</b><span>/100</span></div></div>
+      <p class="verdict" style="color:#c0392b">PROBABLEMENTE GENERADO CON IA</p>
+      <p class="muted">Confianza del análisis: alta</p>
+    </div>
+    <div class="card"><h3>2 · Errores</h3><p class="big">2</p>
+      <p class="muted">alta 1 · media 1 · baja 0</p></div>
+    <div class="card"><h3>3 · Malas prácticas</h3><p class="big">3</p>
+      <p class="muted">alta 2 · media 0 · baja 1</p></div>
+  </div>
+  <h3>Indicadores de autoría por IA</h3>
+  <table class="ind"><thead><tr><th>Indicador</th><th>Señal</th><th>Evidencia</th></tr></thead><tbody><tr><td>Artefactos típicos de asistentes de IA</td><td class='bar'><div class='track'><div class='fill' style='width:100%'></div></div><span>100%</span></td><td class='muted'>5 línea(s) con marcas de chat/plantilla (placeholders tipo &#x27;your_api_key&#x27;, &#x27;en un entorno real&#x27;, emojis, ```...). Ej. línea 19: “API_KEY = &quot;your_api_key_here&quot;  # Replace with your actual AP”.</td></tr><tr><td>Comentarios narrativos tipo tutorial</td><td class='bar'><div class='track'><div class='fill' style='width:100%'></div></div><span>100%</span></td><td class='muted'>11 de 20 comentarios describen paso a paso lo que hace la línea siguiente (ej.: “Create a cursor object”; “Validate the input parameters”; “Handle duplicate product IDs”).</td></tr><tr><td>Ausencia de rastros humanos</td><td class='bar'><div class='track'><div class='fill' style='width:100%'></div></div><span>100%</span></td><td class='muted'>No hay TODOs, código comentado, prints de depuración ni comentarios informales (el código humano suele tenerlos).</td></tr><tr><td>Documentación sistemática y estructurada</td><td class='bar'><div class='track'><div class='fill' style='width:80%'></div></div><span>80%</span></td><td class='muted'>11/11 funciones/clases documentadas; 6 con formato estructurado (Args/Returns/@param).</td></tr><tr><td>Formato perfectamente uniforme</td><td class='bar'><div class='track'><div class='fill' style='width:95%'></div></div><span>95%</span></td><td class='muted'>Consistencia de espaciado/indentación = 95% (0 líneas con espacios sobrantes al final).</td></tr><tr><td>Anotaciones de tipo completas</td><td class='bar'><div class='track'><div class='fill' style='width:100%'></div></div><span>100%</span></td><td class='muted'>100% de parámetros/retornos con type hints (poco habitual en código de estudiantes; casi siempre presente en código de IA).</td></tr><tr><td>Bloque de demostración / ejemplo de uso</td><td class='bar'><div class='track'><div class='fill' style='width:100%'></div></div><span>100%</span></td><td class='muted'>Incluye un punto de entrada (main / if __name__ == &#x27;__main__&#x27;) y contiene texto de ejemplo/demostración (“Example usage”).</td></tr><tr><td>Nombres largos y descriptivos</td><td class='bar'><div class='track'><div class='fill' style='width:75%'></div></div><span>75%</span></td><td class='muted'>Longitud media de identificadores: 8.0 caracteres; 0% de nombres muy cortos (a, x1, tmp...).</td></tr><tr><td>Validaciones defensivas de plantilla</td><td class='bar'><div class='track'><div class='fill' style='width:76%'></div></div><span>76%</span></td><td class='muted'>5 validaciones/manejos de error estereotipados (raise ValueError, throw new IllegalArgumentException, logger.error...).</td></tr><tr><td>Densidad de comentarios</td><td class='bar'><div class='track'><div class='fill' style='width:60%'></div></div><span>60%</span></td><td class='muted'>20 líneas de comentario por cada 100 de código (la IA suele comentar casi cada bloque; el código humano típico tiene 5-10%).</td></tr></tbody></table>
+  <h3>Errores detectados</h3><table class='find'><thead><tr><th>Severidad</th><th>Línea</th><th>Regla</th><th>Descripción y sugerencia</th></tr></thead><tbody><tr><td><span class='sev alta'>alta</span></td><td class='num'>145</td><td><code>asigna-none</code></td><td>&#x27;.sort()&#x27; modifica en el lugar y retorna None; la variable quedará en None.<div class='sug'>↳ Llamar &#x27;.sort()&#x27; sin asignar, o usar sorted()/reversed() si se necesita copia.</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>116</td><td><code>retorno-implicito-none</code></td><td>&#x27;get_product&#x27; retorna un valor en algunos caminos, pero en otros termina sin return (retorna None implícitamente).<div class='sug'>↳ Asegurar un return en todos los caminos de ejecución.</div></td></tr></tbody></table>
+  <h3>Malas prácticas detectadas</h3><table class='find'><thead><tr><th>Severidad</th><th>Línea</th><th>Regla</th><th>Descripción y sugerencia</th></tr></thead><tbody><tr><td><span class='sev alta'>alta</span></td><td class='num'>19</td><td><code>secreto-hardcodeado</code></td><td>Credencial/secreto escrito directamente en el código (&#x27;API_KEY&#x27;).<div class='sug'>↳ Leer secretos desde variables de entorno o un gestor de secretos; nunca versionarlos.</div></td></tr><tr><td><span class='sev alta'>alta</span></td><td class='num'>112</td><td><code>inyeccion-sql</code></td><td>Consulta SQL construida concatenando/formateando texto: riesgo de inyección SQL.<div class='sug'>↳ Usar consultas parametrizadas: cursor.execute(&#x27;... WHERE id = ?&#x27;, (valor,)).</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>145</td><td><code>variable-no-usada</code></td><td>La variable &#x27;sorted_rows&#x27; se asigna en &#x27;calculate_total_value&#x27; pero nunca se usa.<div class='sug'>↳ Eliminarla o usarla; puede indicar un error de lógica.</div></td></tr></tbody></table>
+  <details><summary>Ver código fuente analizado</summary><pre class="src"><span class='ln'>1</span>&quot;&quot;&quot;
+<span class='ln'>2</span>Inventory Management System
+<span class='ln'>3</span>
+<span class='ln'>4</span>This module provides a simple inventory management system that allows
+<span class='ln'>5</span>users to add, remove, and search for products in a SQLite database.
+<span class='ln'>6</span>&quot;&quot;&quot;
+<span class='ln'>7</span>
+<span class='ln'>8</span>import sqlite3
+<span class='ln'>9</span>import logging
+<span class='ln'>10</span>from dataclasses import dataclass
+<span class='ln'>11</span>from typing import List, Optional
+<span class='ln'>12</span>
+<span class='ln'>13</span># Configure logging
+<span class='ln'>14</span>logging.basicConfig(level=logging.INFO)
+<span class='ln'>15</span>logger = logging.getLogger(__name__)
+<span class='ln'>16</span>
+<span class='ln'>17</span># Database configuration
+<span class='ln'>18</span>DATABASE_PATH = &quot;inventory.db&quot;
+<span class='ln'>19</span>API_KEY = &quot;your_api_key_here&quot;  # Replace with your actual API key
+<span class='ln'>20</span>
+<span class='ln'>21</span>
+<span class='ln'>22</span>@dataclass
+<span class='ln'>23</span>class Product:
+<span class='ln'>24</span>    &quot;&quot;&quot;
+<span class='ln'>25</span>    Represents a product in the inventory.
+<span class='ln'>26</span>
+<span class='ln'>27</span>    Attributes:
+<span class='ln'>28</span>        product_id: Unique identifier for the product.
+<span class='ln'>29</span>        name: The name of the product.
+<span class='ln'>30</span>        price: The unit price of the product.
+<span class='ln'>31</span>        quantity: The number of units in stock.
+<span class='ln'>32</span>    &quot;&quot;&quot;
+<span class='ln'>33</span>
+<span class='ln'>34</span>    product_id: int
+<span class='ln'>35</span>    name: str
+<span class='ln'>36</span>    price: float
+<span class='ln'>37</span>    quantity: int
+<span class='ln'>38</span>
+<span class='ln'>39</span>
+<span class='ln'>40</span>class InventoryManager:
+<span class='ln'>41</span>    &quot;&quot;&quot;
+<span class='ln'>42</span>    Manages inventory operations such as adding, removing and searching products.
+<span class='ln'>43</span>
+<span class='ln'>44</span>    Args:
+<span class='ln'>45</span>        db_path: Path to the SQLite database file.
+<span class='ln'>46</span>    &quot;&quot;&quot;
+<span class='ln'>47</span>
+<span class='ln'>48</span>    def __init__(self, db_path: str = DATABASE_PATH) -&gt; None:
+<span class='ln'>49</span>        &quot;&quot;&quot;Initialize the inventory manager and create the database table.&quot;&quot;&quot;
+<span class='ln'>50</span>        self.db_path = db_path
+<span class='ln'>51</span>        self.connection = sqlite3.connect(self.db_path)
+<span class='ln'>52</span>        self._create_table()
+<span class='ln'>53</span>
+<span class='ln'>54</span>    def _create_table(self) -&gt; None:
+<span class='ln'>55</span>        &quot;&quot;&quot;Create the products table if it does not exist.&quot;&quot;&quot;
+<span class='ln'>56</span>        # Create a cursor object
+<span class='ln'>57</span>        cursor = self.connection.cursor()
+<span class='ln'>58</span>        # Execute the SQL statement to create the table
+<span class='ln'>59</span>        cursor.execute(
+<span class='ln'>60</span>            &quot;CREATE TABLE IF NOT EXISTS products &quot;
+<span class='ln'>61</span>            &quot;(product_id INTEGER PRIMARY KEY, name TEXT, price REAL, quantity INTEGER)&quot;
+<span class='ln'>62</span>        )
+<span class='ln'>63</span>        # Commit the changes
+<span class='ln'>64</span>        self.connection.commit()
+<span class='ln'>65</span>
+<span class='ln'>66</span>    def add_product(self, product: Product) -&gt; bool:
+<span class='ln'>67</span>        &quot;&quot;&quot;
+<span class='ln'>68</span>        Add a new product to the inventory.
+<span class='ln'>69</span>
+<span class='ln'>70</span>        Args:
+<span class='ln'>71</span>            product: The product to add.
+<span class='ln'>72</span>
+<span class='ln'>73</span>        Returns:
+<span class='ln'>74</span>            True if the product was added successfully, False otherwise.
+<span class='ln'>75</span>
+<span class='ln'>76</span>        Raises:
+<span class='ln'>77</span>            ValueError: If the price or quantity is negative.
+<span class='ln'>78</span>        &quot;&quot;&quot;
+<span class='ln'>79</span>        # Validate the input parameters
+<span class='ln'>80</span>        if product.price &lt; 0:
+<span class='ln'>81</span>            raise ValueError(&quot;Price cannot be negative&quot;)
+<span class='ln'>82</span>        if product.quantity &lt; 0:
+<span class='ln'>83</span>            raise ValueError(&quot;Quantity cannot be negative&quot;)
+<span class='ln'>84</span>
+<span class='ln'>85</span>        try:
+<span class='ln'>86</span>            # Insert the product into the database
+<span class='ln'>87</span>            cursor = self.connection.cursor()
+<span class='ln'>88</span>            cursor.execute(
+<span class='ln'>89</span>                &quot;INSERT INTO products VALUES (?, ?, ?, ?)&quot;,
+<span class='ln'>90</span>                (product.product_id, product.name, product.price, product.quantity),
+<span class='ln'>91</span>            )
+<span class='ln'>92</span>            self.connection.commit()
+<span class='ln'>93</span>            logger.info(f&quot;✅ Product &#x27;{product.name}&#x27; added successfully&quot;)
+<span class='ln'>94</span>            return True
+<span class='ln'>95</span>        except sqlite3.IntegrityError as e:
+<span class='ln'>96</span>            # Handle duplicate product IDs
+<span class='ln'>97</span>            logger.error(f&quot;Error adding product: {e}&quot;)
+<span class='ln'>98</span>            return False
+<span class='ln'>99</span>
+<span class='ln'>100</span>    def search_products(self, keyword: str) -&gt; List[Product]:
+<span class='ln'>101</span>        &quot;&quot;&quot;
+<span class='ln'>102</span>        Search for products whose name contains the given keyword.
+<span class='ln'>103</span>
+<span class='ln'>104</span>        Args:
+<span class='ln'>105</span>            keyword: The keyword to search for.
+<span class='ln'>106</span>
+<span class='ln'>107</span>        Returns:
+<span class='ln'>108</span>            A list of matching products.
+<span class='ln'>109</span>        &quot;&quot;&quot;
+<span class='ln'>110</span>        # Build the search query
+<span class='ln'>111</span>        cursor = self.connection.cursor()
+<span class='ln'>112</span>        cursor.execute(f&quot;SELECT * FROM products WHERE name LIKE &#x27;%{keyword}%&#x27;&quot;)
+<span class='ln'>113</span>        # Convert the rows into Product objects
+<span class='ln'>114</span>        return [Product(*row) for row in cursor.fetchall()]
+<span class='ln'>115</span>
+<span class='ln'>116</span>    def get_product(self, product_id: int) -&gt; Optional[Product]:
+<span class='ln'>117</span>        &quot;&quot;&quot;
+<span class='ln'>118</span>        Retrieve a product by its ID.
+<span class='ln'>119</span>
+<span class='ln'>120</span>        Args:
+<span class='ln'>121</span>            product_id: The ID of the product.
+<span class='ln'>122</span>
+<span class='ln'>123</span>        Returns:
+<span class='ln'>124</span>            The product if found, otherwise None.
+<span class='ln'>125</span>        &quot;&quot;&quot;
+<span class='ln'>126</span>        cursor = self.connection.cursor()
+<span class='ln'>127</span>        cursor.execute(&quot;SELECT * FROM products WHERE product_id = ?&quot;, (product_id,))
+<span class='ln'>128</span>        row = cursor.fetchone()
+<span class='ln'>129</span>        # Check if the product exists
+<span class='ln'>130</span>        if row:
+<span class='ln'>131</span>            return Product(*row)
+<span class='ln'>132</span>
+<span class='ln'>133</span>    def calculate_total_value(self) -&gt; float:
+<span class='ln'>134</span>        &quot;&quot;&quot;
+<span class='ln'>135</span>        Calculate the total value of the inventory.
+<span class='ln'>136</span>
+<span class='ln'>137</span>        Returns:
+<span class='ln'>138</span>            The sum of price * quantity for all products.
+<span class='ln'>139</span>        &quot;&quot;&quot;
+<span class='ln'>140</span>        # Retrieve all products from the database
+<span class='ln'>141</span>        cursor = self.connection.cursor()
+<span class='ln'>142</span>        cursor.execute(&quot;SELECT price, quantity FROM products&quot;)
+<span class='ln'>143</span>        rows = cursor.fetchall()
+<span class='ln'>144</span>        # Sort the rows by price (for demonstration purposes)
+<span class='ln'>145</span>        sorted_rows = rows.sort()
+<span class='ln'>146</span>        # Calculate the total value
+<span class='ln'>147</span>        total_value = sum(price * quantity for price, quantity in rows)
+<span class='ln'>148</span>        return total_value
+<span class='ln'>149</span>
+<span class='ln'>150</span>    def apply_discount(self, percentage: float) -&gt; None:
+<span class='ln'>151</span>        &quot;&quot;&quot;
+<span class='ln'>152</span>        Apply a discount to all products.
+<span class='ln'>153</span>
+<span class='ln'>154</span>        Args:
+<span class='ln'>155</span>            percentage: The discount percentage (0-100).
+<span class='ln'>156</span>        &quot;&quot;&quot;
+<span class='ln'>157</span>        # Ensure the percentage is valid
+<span class='ln'>158</span>        if not isinstance(percentage, (int, float)):
+<span class='ln'>159</span>            raise TypeError(&quot;Percentage must be a number&quot;)
+<span class='ln'>160</span>        # Calculate the discount factor
+<span class='ln'>161</span>        factor = 1 - percentage / 100
+<span class='ln'>162</span>        cursor = self.connection.cursor()
+<span class='ln'>163</span>        cursor.execute(&quot;UPDATE products SET price = price * ?&quot;, (factor,))
+<span class='ln'>164</span>        self.connection.commit()
+<span class='ln'>165</span>
+<span class='ln'>166</span>    def close(self) -&gt; None:
+<span class='ln'>167</span>        &quot;&quot;&quot;Close the database connection.&quot;&quot;&quot;
+<span class='ln'>168</span>        self.connection.close()
+<span class='ln'>169</span>
+<span class='ln'>170</span>
+<span class='ln'>171</span>def main() -&gt; None:
+<span class='ln'>172</span>    &quot;&quot;&quot;Main function to demonstrate the inventory management system.&quot;&quot;&quot;
+<span class='ln'>173</span>    # Example usage
+<span class='ln'>174</span>    manager = InventoryManager()
+<span class='ln'>175</span>    manager.add_product(Product(1, &quot;Laptop&quot;, 1200.0, 5))
+<span class='ln'>176</span>    manager.add_product(Product(2, &quot;Mouse&quot;, 25.5, 50))
+<span class='ln'>177</span>
+<span class='ln'>178</span>    # Search for products
+<span class='ln'>179</span>    results = manager.search_products(&quot;Lap&quot;)
+<span class='ln'>180</span>    for product in results:
+<span class='ln'>181</span>        print(f&quot;🔍 Found: {product.name} - ${product.price:.2f}&quot;)
+<span class='ln'>182</span>
+<span class='ln'>183</span>    # Calculate the total inventory value
+<span class='ln'>184</span>    print(f&quot;📊 Total inventory value: ${manager.calculate_total_value():.2f}&quot;)
+<span class='ln'>185</span>    manager.close()
+<span class='ln'>186</span>
+<span class='ln'>187</span>
+<span class='ln'>188</span>if __name__ == &quot;__main__&quot;:
+<span class='ln'>189</span>    main()
+</pre></details>
+</section>
+<section class="file" id="f3">
+  <h2>notas_estudiante.py <small>python · 76 líneas · 62 de código</small></h2>
+  <div class="grid">
+    <div class="card gauge-card">
+      <h3>1 · ¿Generado con IA?</h3>
+      <div class="gauge" style="--p:10.6;--c:#1e8449"><div><b>11</b><span>/100</span></div></div>
+      <p class="verdict" style="color:#1e8449">PROBABLEMENTE ESCRITO POR UNA PERSONA</p>
+      <p class="muted">Confianza del análisis: media</p>
+    </div>
+    <div class="card"><h3>2 · Errores</h3><p class="big">10</p>
+      <p class="muted">alta 5 · media 5 · baja 0</p></div>
+    <div class="card"><h3>3 · Malas prácticas</h3><p class="big">20</p>
+      <p class="muted">alta 2 · media 2 · baja 16</p></div>
+  </div>
+  <h3>Indicadores de autoría por IA</h3>
+  <table class="ind"><thead><tr><th>Indicador</th><th>Señal</th><th>Evidencia</th></tr></thead><tbody><tr><td>Formato perfectamente uniforme</td><td class='bar'><div class='track'><div class='fill' style='width:93%'></div></div><span>93%</span></td><td class='muted'>Consistencia de espaciado/indentación = 93% (0 líneas con espacios sobrantes al final).</td></tr><tr><td>Densidad de comentarios</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>5 líneas de comentario por cada 100 de código (la IA suele comentar casi cada bloque; el código humano típico tiene 5-10%).</td></tr><tr><td>Comentarios narrativos tipo tutorial</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>0 de 3 comentarios describen paso a paso lo que hace la línea siguiente.</td></tr><tr><td>Documentación sistemática y estructurada</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>0/8 funciones/clases documentadas; 0 con formato estructurado (Args/Returns/@param).</td></tr><tr><td>Anotaciones de tipo completas</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>0% de parámetros/retornos con type hints (poco habitual en código de estudiantes; casi siempre presente en código de IA).</td></tr><tr><td>Ausencia de rastros humanos</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>Rastros humanos encontrados → TODO/FIXME: 1, código comentado: 1, prints de depuración: 1, mezcla camelCase/snake_case: 1</td></tr><tr><td>Validaciones defensivas de plantilla</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>0 validaciones/manejos de error estereotipados (raise ValueError, throw new IllegalArgumentException, logger.error...).</td></tr><tr><td>Nombres largos y descriptivos</td><td class='bar'><div class='track'><div class='fill' style='width:0%'></div></div><span>0%</span></td><td class='muted'>Longitud media de identificadores: 4.3 caracteres; 36% de nombres muy cortos (a, x1, tmp...).</td></tr></tbody></table>
+  <h3>Errores detectados</h3><table class='find'><thead><tr><th>Severidad</th><th>Línea</th><th>Regla</th><th>Descripción y sugerencia</th></tr></thead><tbody><tr><td><span class='sev alta'>alta</span></td><td class='num'>50</td><td><code>nombre-no-definido</code></td><td>Se usa &#x27;nfinal&#x27; pero nunca se define ni importa (NameError en ejecución).<div class='sug'>↳ Definir/importar la variable o corregir el nombre (posible error tipográfico).</div></td></tr><tr><td><span class='sev alta'>alta</span></td><td class='num'>53</td><td><code>bucle-infinito</code></td><td>&#x27;while True&#x27; sin break/return/raise: bucle infinito.<div class='sug'>↳ Agregar una condición de salida.</div></td></tr><tr><td><span class='sev alta'>alta</span></td><td class='num'>58</td><td><code>argumentos-incorrectos</code></td><td>&#x27;agregarAlumno()&#x27; recibe 4 argumento(s) pero espera 2..3 (definida en línea 11) → TypeError.<div class='sug'>↳ Ajustar la llamada a la firma de la función.</div></td></tr><tr><td><span class='sev alta'>alta</span></td><td class='num'>65</td><td><code>asigna-none</code></td><td>&#x27;.sort()&#x27; modifica en el lugar y retorna None; la variable quedará en None.<div class='sug'>↳ Llamar &#x27;.sort()&#x27; sin asignar, o usar sorted()/reversed() si se necesita copia.</div></td></tr><tr><td><span class='sev alta'>alta</span></td><td class='num'>69</td><td><code>division-por-cero</code></td><td>División entre la constante 0 (ZeroDivisionError).<div class='sug'>↳ Corregir el divisor o validar que no sea cero antes de dividir.</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>11</td><td><code>default-mutable</code></td><td>&#x27;agregarAlumno&#x27; usa un valor por defecto mutable: se comparte entre llamadas (bug latente).<div class='sug'>↳ Usar None como defecto y crear la lista/dict dentro de la función.</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>20</td><td><code>retorno-inconsistente</code></td><td>&#x27;promedio&#x27; a veces retorna un valor y a veces &#x27;return&#x27; vacío (None).<div class='sug'>↳ Retornar siempre un valor del mismo tipo o lanzar una excepción.</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>23</td><td><code>retorno-implicito-none</code></td><td>&#x27;aprobados&#x27; retorna un valor en algunos caminos, pero en otros termina sin return (retorna None implícitamente).<div class='sug'>↳ Asegurar un return en todos los caminos de ejecución.</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>29</td><td><code>codigo-inalcanzable</code></td><td>Código inalcanzable después de &#x27;return&#x27; (línea 28); nunca se ejecutará.<div class='sug'>↳ Eliminar el código muerto o revisar la lógica del flujo.</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>61</td><td><code>is-con-literal</code></td><td>Se compara con &#x27;is&#x27; contra un literal; compara identidad, no valor.<div class='sug'>↳ Usar &#x27;==&#x27; / &#x27;!=&#x27; para comparar valores.</div></td></tr></tbody></table>
+  <h3>Malas prácticas detectadas</h3><table class='find'><thead><tr><th>Severidad</th><th>Línea</th><th>Regla</th><th>Descripción y sugerencia</th></tr></thead><tbody><tr><td><span class='sev alta'>alta</span></td><td class='num'>9</td><td><code>secreto-hardcodeado</code></td><td>Credencial/secreto escrito directamente en el código (&#x27;password&#x27;).<div class='sug'>↳ Leer secretos desde variables de entorno o un gestor de secretos; nunca versionarlos.</div></td></tr><tr><td><span class='sev alta'>alta</span></td><td class='num'>42</td><td><code>except-desnudo</code></td><td>&#x27;except:&#x27; sin tipo captura TODO (incluso KeyboardInterrupt/SystemExit) y además silencia el error.<div class='sug'>↳ Capturar excepciones específicas (ValueError, KeyError, ...).</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>38</td><td><code>recurso-sin-with</code></td><td>Archivo abierto sin &#x27;with&#x27;: puede quedar abierto si ocurre una excepción.<div class='sug'>↳ Usar &#x27;with open(...) as f:&#x27; (cierre automático).</div></td></tr><tr><td><span class='sev media'>media</span></td><td class='num'>70</td><td><code>oculta-builtin</code></td><td>El nombre &#x27;max&#x27; oculta la función integrada de Python.<div class='sug'>↳ Usar un nombre más descriptivo (p.ej. &#x27;lista_alumnos&#x27;).</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>1</td><td><code>import-no-usado</code></td><td>&#x27;os&#x27; se importa pero no se usa.<div class='sug'>↳ Eliminar el import innecesario.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>1</td><td><code>import-no-usado</code></td><td>&#x27;sys&#x27; se importa pero no se usa.<div class='sug'>↳ Eliminar el import innecesario.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>2</td><td><code>import-no-usado</code></td><td>&#x27;math&#x27; se importa pero no se usa.<div class='sug'>↳ Eliminar el import innecesario.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>5</td><td><code>codigo-pendiente</code></td><td>Marcador TODO/FIXME: hay código incompleto o pendiente de corrección.<div class='sug'>↳ Completar la tarea o registrarla en el gestor de incidencias.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>8</td><td><code>nombre-poco-descriptivo</code></td><td>Nombre de variable de una letra: &#x27;p&#x27;.<div class='sug'>↳ Usar nombres que expresen la intención.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>11</td><td><code>nombre-funcion</code></td><td>La función &#x27;agregarAlumno&#x27; no usa snake_case.<div class='sug'>↳ Renombrar en snake_case (PEP 8).</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>15</td><td><code>sin-documentacion</code></td><td>5 función(es) pública(s) sin docstring: promedio, aprobados, leer_archivo, menu, estadisticas.<div class='sug'>↳ Documentar propósito, parámetros y retorno de las funciones públicas.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>16</td><td><code>nombre-poco-descriptivo</code></td><td>Nombre de variable de una letra: &#x27;s&#x27;.<div class='sug'>↳ Usar nombres que expresen la intención.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>17</td><td><code>range-len</code></td><td>Iteración con &#x27;range(len(...))&#x27;.<div class='sug'>↳ Iterar directamente o usar enumerate().</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>26</td><td><code>numero-magico</code></td><td>Número mágico 10.5 sin nombre que explique su significado.<div class='sug'>↳ Definir una constante con nombre (p.ej. NOTA_MINIMA = 11).</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>35</td><td><code>print-depuracion</code></td><td>Mensaje de depuración olvidado en el código.<div class='sug'>↳ Eliminarlo o usar un logger con nivel DEBUG.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>41</td><td><code>variable-no-usada</code></td><td>La variable &#x27;num&#x27; se asigna en &#x27;leer_archivo&#x27; pero nunca se usa.<div class='sug'>↳ Eliminarla o usarla; puede indicar un error de lógica.</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>47</td><td><code>numero-magico</code></td><td>Número mágico 0.4 sin nombre que explique su significado.<div class='sug'>↳ Definir una constante con nombre (p.ej. NOTA_MINIMA = 11).</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>47</td><td><code>numero-magico</code></td><td>Número mágico 0.3 sin nombre que explique su significado.<div class='sug'>↳ Definir una constante con nombre (p.ej. NOTA_MINIMA = 11).</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>48</td><td><code>numero-magico</code></td><td>Número mágico 20 sin nombre que explique su significado.<div class='sug'>↳ Definir una constante con nombre (p.ej. NOTA_MINIMA = 11).</div></td></tr><tr><td><span class='sev baja'>baja</span></td><td class='num'>65</td><td><code>variable-no-usada</code></td><td>La variable &#x27;ordenada&#x27; se asigna en &#x27;estadisticas&#x27; pero nunca se usa.<div class='sug'>↳ Eliminarla o usarla; puede indicar un error de lógica.</div></td></tr></tbody></table>
+  <details><summary>Ver código fuente analizado</summary><pre class="src"><span class='ln'>1</span>import os, sys
+<span class='ln'>2</span>import math
+<span class='ln'>3</span>
+<span class='ln'>4</span># programa de notas del curso
+<span class='ln'>5</span># TODO: falta validar que las notas sean entre 0 y 20
+<span class='ln'>6</span>
+<span class='ln'>7</span>alumnos = []
+<span class='ln'>8</span>p = &quot;admin123&quot;
+<span class='ln'>9</span>password = &quot;admin123&quot;
+<span class='ln'>10</span>
+<span class='ln'>11</span>def agregarAlumno(nombre, nota, lista=[]):
+<span class='ln'>12</span>    lista.append((nombre,nota))
+<span class='ln'>13</span>    return lista
+<span class='ln'>14</span>
+<span class='ln'>15</span>def promedio(notas):
+<span class='ln'>16</span>    s = 0
+<span class='ln'>17</span>    for i in range(len(notas)):
+<span class='ln'>18</span>        s += notas[i]
+<span class='ln'>19</span>    if len(notas) == 0:
+<span class='ln'>20</span>        return
+<span class='ln'>21</span>    return s / len(notas)
+<span class='ln'>22</span>
+<span class='ln'>23</span>def aprobados(lista):
+<span class='ln'>24</span>    res = []
+<span class='ln'>25</span>    for a in lista:
+<span class='ln'>26</span>        if a[1] &gt;= 10.5:
+<span class='ln'>27</span>            res.append(a)
+<span class='ln'>28</span>    return res
+<span class='ln'>29</span>    print(&quot;fin aprobados&quot;)
+<span class='ln'>30</span>
+<span class='ln'>31</span>def mostrar(lista):
+<span class='ln'>32</span>    #print(lista)
+<span class='ln'>33</span>    for a in lista:
+<span class='ln'>34</span>        print(a[0] + &quot; -&gt; &quot; + str(a[1]))
+<span class='ln'>35</span>    print(&quot;aqui llega&quot;)
+<span class='ln'>36</span>
+<span class='ln'>37</span>def leer_archivo(ruta):
+<span class='ln'>38</span>    f = open(ruta)
+<span class='ln'>39</span>    datos = f.read()
+<span class='ln'>40</span>    try:
+<span class='ln'>41</span>        num = int(datos)
+<span class='ln'>42</span>    except:
+<span class='ln'>43</span>        pass
+<span class='ln'>44</span>    return datos
+<span class='ln'>45</span>
+<span class='ln'>46</span>def nota_final(p1, p2, ef):
+<span class='ln'>47</span>    nf = p1*0.3 + p2*0.3 + ef*0.4
+<span class='ln'>48</span>    if nf &gt; 20:
+<span class='ln'>49</span>        nf = 20
+<span class='ln'>50</span>    return nfinal
+<span class='ln'>51</span>
+<span class='ln'>52</span>def menu():
+<span class='ln'>53</span>    while True:
+<span class='ln'>54</span>        op = input(&quot;opcion: &quot;)
+<span class='ln'>55</span>        if op == &quot;1&quot;:
+<span class='ln'>56</span>            nom = input(&quot;nombre: &quot;)
+<span class='ln'>57</span>            nt = float(input(&quot;nota: &quot;))
+<span class='ln'>58</span>            agregarAlumno(nom, nt, alumnos, 1)
+<span class='ln'>59</span>        elif op == &quot;2&quot;:
+<span class='ln'>60</span>            mostrar(alumnos)
+<span class='ln'>61</span>        elif op is &quot;3&quot;:
+<span class='ln'>62</span>            print(promedio([a[1] for a in alumnos]))
+<span class='ln'>63</span>
+<span class='ln'>64</span>def estadisticas(lista):
+<span class='ln'>65</span>    ordenada = lista.sort()
+<span class='ln'>66</span>    total = 0
+<span class='ln'>67</span>    for a in lista:
+<span class='ln'>68</span>        total = total + a[1]
+<span class='ln'>69</span>    prom = total / 0
+<span class='ln'>70</span>    max = 0
+<span class='ln'>71</span>    for a in lista:
+<span class='ln'>72</span>        if a[1] &gt; max:
+<span class='ln'>73</span>            max = a[1]
+<span class='ln'>74</span>    return prom
+<span class='ln'>75</span>
+<span class='ln'>76</span>menu()
+</pre></details>
+</section>
+<p class="note">El puntaje de IA es una estimación heurística basada en rasgos estilísticos; no es una prueba
+concluyente de autoría. Úselo como indicio y compleméntelo con revisión humana (p.ej. pedir al autor que explique
+su código). Umbrales: ≥60 probable IA · 40–59 indeterminado · &lt;40 probable humano.</p>
+</main></body></html>
